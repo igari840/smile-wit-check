@@ -182,5 +182,24 @@ TEL：0246-62-7111
 </footer>
 
 </main>
+<script>
+try {
+  const selected = JSON.parse(
+    sessionStorage.getItem("smileWitConcerns") || "[]"
+  );
+
+  const message = document.getElementById("message");
+
+  if (message && selected.length > 0 && !message.value) {
+    message.value = selected.map(
+      item => "・" + item
+    ).join("\n") + "\n\n";
+  }
+
+  sessionStorage.removeItem("smileWitConcerns");
+} catch (error) {
+  console.error(error);
+}
+</script>
 </body>
 </html>
