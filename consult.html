@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smile Wit CHECK 無料写真相談</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #edf3fa;
+  color: #173b60;
+  font-family: sans-serif;
+}
+main {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 20px;
+}
+h1 {
+  text-align: center;
+  font-size: 30px;
+  color: #164c80;
+}
+h2 {
+  text-align: center;
+  font-size: 22px;
+}
+label {
+  display: block;
+  margin-top: 20px;
+  font-weight: bold;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #bbc8d6;
+  border-radius: 8px;
+  font-size: 16px;
+}
+textarea {
+  height: 120px;
+}
+.photo {
+  background: #edf3fa;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+.notice {
+  background: #fff8e7;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+input[type="checkbox"] {
+  width: 20px;
+}
+button {
+  width: 100%;
+  padding: 18px;
+  margin-top: 20px;
+  background: #164c80;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+button:disabled {
+  background: #8494a5;
+}
+footer {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 25px;
+}
+p {
+  line-height: 1.8;
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Smile Wit CHECK</h1>
+<h2>歯科医師による無料写真相談</h2>
+
+<p>
+歯並びやかみ合わせについて、
+気になることをご相談ください。
+歯科医師が写真を確認し、
+メールで簡易アドバイスをいたします。
+</p>
+
+<div class="notice">
+現在は準備中の試作画面です。
+実際の個人情報や患者さんの写真は入力しないでください。
+</div>
+
+<label for="name">お名前（必須）</label>
+<input id="name" type="text" required>
+
+<label for="email">メールアドレス（必須）</label>
+<input id="email" type="email" required>
+
+<label for="phone">携帯電話番号（任意）</label>
+<input id="phone" type="tel">
+
+<label for="message">気になること・ご相談内容</label>
+<textarea id="message"
+placeholder="歯並びやかみ合わせについてご記入ください。"></textarea>
+
+<h2>写真の添付</h2>
+
+<p>写真は1枚につき3MB以内でお願いします。</p>
+
+<div class="photo">
+<label for="photo1">① 正面からの笑顔</label>
+<p>目元より上は写さないでください。</p>
+<input id="photo1" type="file"
+accept="image/jpeg,image/png,image/webp">
+</div>
+
+<div class="photo">
+<label for="photo2">② 横顔</label>
+<p>目元より上は写さないでください。</p>
+<input id="photo2" type="file"
+accept="image/jpeg,image/png,image/webp">
+</div>
+
+<div class="photo">
+<label for="photo3">③ 上下の前歯</label>
+<p>上下の歯のかみ合わせが分かる写真。</p>
+<input id="photo3" type="file"
+accept="image/jpeg,image/png,image/webp">
+</div>
+
+<div class="notice">
+<strong>ご相談にあたって</strong>
+<p>
+・写真相談は簡易アドバイスであり、
+確定診断を行うものではありません。
+</p>
+<p>
+・最終的な診断は、歯並び・かみ合わせ・
+顔面とのバランス・顎の骨格などを総合的に考慮し、
+必要な検査を行った上で歯科医師が判断します。
+</p>
+<p>
+・個人情報および写真は、相談への回答や
+必要な連絡のために使用します。
+</p>
+<p>
+・インターネットを利用した情報送信には
+一定のリスクがあります。
+</p>
+</div>
+
+<label>
+<input type="checkbox">
+上記の内容を確認し、同意します。
+</label>
+
+<button type="button" disabled>
+無料写真相談を送信する（準備中）
+</button>
+
+<p style="text-align:center;">
+<a href="index.html">セルフチェックに戻る</a>
+</p>
+
+<footer>
+いがり歯科・矯正歯科クリニック<br>
+TEL：0246-62-7111
+</footer>
+
+</main>
+</body>
+</html>
