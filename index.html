@@ -168,7 +168,18 @@ boxes.forEach(box => {
 });
 
 function goConsult() {
-  alert("無料写真相談は現在準備中です。");
+  const selected = Array.from(
+    document.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    )
+  ).map(box => box.value);
+
+  sessionStorage.setItem(
+    "smileWitConcerns",
+    JSON.stringify(selected)
+  );
+
+  window.location.href = "consult.html";
 }
 </script>
 
