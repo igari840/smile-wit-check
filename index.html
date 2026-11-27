@@ -5,180 +5,172 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smile Wit CHECK</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
-  background: #edf3fa;
-  color: #173b60;
+  padding: 10px;
+  background: #eaf7ff;
   font-family: sans-serif;
+  text-align: center;
 }
 main {
-  max-width: 480px;
-  margin: 20px auto;
-  padding: 24px;
-  background: white;
-  border-radius: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
-h1 {
-  text-align: center;
-  color: #164c80;
-  font-size: 30px;
-}
-h2 {
-  text-align: center;
-  font-size: 21px;
-}
-.intro {
-  text-align: center;
-  line-height: 1.8;
-}
-.question {
-  background: #edf3fa;
-  padding: 16px;
-  margin: 12px 0;
-  border-radius: 12px;
-}
-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  line-height: 1.7;
-}
-input[type="checkbox"] {
-  width: 23px;
-  height: 23px;
-  flex-shrink: 0;
-}
-button {
+.poster {
+  position: relative;
   width: 100%;
-  padding: 18px;
-  margin-top: 16px;
-  border: none;
-  border-radius: 12px;
-  background: #164c80;
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.check {
+  position: absolute;
+  left: 3%;
+  width: 38%;
+  height: 7.5%;
   cursor: pointer;
 }
-small {
-  display: block;
-  margin-top: 20px;
-  line-height: 1.8;
-  color: #666;
+.check input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
 }
-#result {
-  background: #fff8e7;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 20px;
+.mark {
+  position: absolute;
+  left: 6.5%;
+  top: 50%;
+  width: 8%;
+  transform: translateY(-50%);
+  color: #0055dd;
+  font-size: clamp(12px, 3vw, 36px);
+  font-weight: bold;
+  line-height: 1;
+  pointer-events: none;
+  visibility: hidden;
+}
+.check input:checked + .mark {
+  visibility: visible;
+}
+.check input:focus-visible + .mark {
+  outline: 2px solid blue;
+  visibility: visible;
+}
+.consult {
+  position: absolute;
+  left: 63%;
+  top: 86%;
+  width: 36%;
+  height: 13%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 footer {
-  text-align: center;
-  margin-top: 25px;
-  font-size: 13px;
+  padding: 20px 5px;
+  color: #174578;
+  font-size: 14px;
+}
+footer a {
+  color: #174578;
 }
 </style>
 </head>
+
 <body>
 <main>
-<h1>Smile Wit CHECK</h1>
-<h2>30秒 歯並びセルフチェック</h2>
 
-<p class="intro">
-未来の笑顔への第一歩！<br>
-気になる項目を選んでください。<br>
-氏名・メールアドレスの入力は不要です。
-</p>
-  
-<img src="teeth-check.png"
-     alt="歯並びの5種類の参考例"
-     style="width:100%; height:auto; border-radius:10px;">
+<div class="poster">
 
-<p style="font-size:12px; color:#666; text-align:center;">
-※説明用参考画像です。
-</p>
-  
-<div class="question">
-<label>
-<input type="checkbox">
-① 前歯の重なり・ガタガタが気になる
+<img src="smile-wit-check.png"
+alt="Smile Wit CHECK 30秒 歯並びセルフチェック。診断を行うものではありません。">
+
+<label class="check" style="top:29%">
+<input type="checkbox" value="前歯のデコボコ" aria-label="前歯のデコボコ">
+<span class="mark">✓</span>
 </label>
-</div>
 
-<div class="question">
-<label>
-<input type="checkbox">
-② 前歯の出っ張りが気になる
+<label class="check" style="top:36.5%">
+<input type="checkbox" value="前歯のすき間" aria-label="前歯のすき間">
+<span class="mark">✓</span>
 </label>
-</div>
 
-<div class="question">
-<label>
-<input type="checkbox">
-③ 歯と歯の隙間が気になる
+<label class="check" style="top:44.5%">
+<input type="checkbox" value="前歯が出ている" aria-label="前歯が出ている">
+<span class="mark">✓</span>
 </label>
-</div>
 
-<div class="question">
-<label>
-<input type="checkbox">
-④ 上下の歯のかみ合わせが気になる
+<label class="check" style="top:52.3%">
+<input type="checkbox" value="開咬" aria-label="開咬">
+<span class="mark">✓</span>
 </label>
-</div>
 
-<div class="question">
-<label>
-<input type="checkbox">
-⑤ 笑ったときの歯並びが気になる
+<label class="check" style="top:60%">
+<input type="checkbox" value="下顎偏位" aria-label="下顎偏位">
+<span class="mark">✓</span>
 </label>
-</div>
 
-<button onclick="showResult()">
-チェック結果を見る
+<label class="check" style="top:67.8%">
+<input type="checkbox" value="下顎前突" aria-label="下顎前突">
+<span class="mark">✓</span>
+</label>
+
+<label class="check" style="top:75.4%">
+<input type="checkbox" value="その他" aria-label="その他">
+<span class="mark">✓</span>
+</label>
+
+<button class="consult"
+aria-label="無料写真相談へ進む"
+onclick="goConsult()">
 </button>
 
-<section id="result" hidden>
-<h2>チェック結果</h2>
-<p id="resultText"></p>
-<p>
-歯並びについて気になることがございましたら、
-ご相談ください。
-</p>
-<button type="button" onclick="alert('無料写真相談は準備中です。')">
-歯科医師による<br>
-無料写真相談へ進む
-</button>
-</section>
+</div>
 
-<small>
-※このチェックは診断を行うものではありません。<br>
-※最終的な診断は、歯並び・かみ合わせ・顔面とのバランス・顎の骨格などを総合的に考慮し、必要な検査を行った上で歯科医師が判断します。<br>
-※チェック内容は医院に送信されません。
-</small>
+<p id="count" aria-live="polite">
+気になる項目を選んでください。
+</p>
+
+<p style="font-size:12px;color:#666;">
+※歯並びの画像はAI生成による説明用参考画像です。
+</p>
 
 <footer>
 いがり歯科・矯正歯科クリニック<br>
-TEL：0246-62-7111
+TEL：<a href="tel:0246627111">0246-62-7111</a>
 </footer>
+
 </main>
 
 <script>
-function showResult() {
-  const count = document.querySelectorAll(
-    'input[type="checkbox"]:checked'
-  ).length;
+const boxes = document.querySelectorAll(
+  'input[type="checkbox"]'
+);
 
-  document.getElementById("resultText").textContent =
-    count > 0
-    ? count + "項目にチェックがありました。"
-    : "気になる項目は選択されていません。";
+boxes.forEach(box => {
+  box.addEventListener("change", () => {
+    const n = document.querySelectorAll(
+      'input[type="checkbox"]:checked'
+    ).length;
 
-  const result = document.getElementById("result");
-  result.hidden = false;
-  result.scrollIntoView({behavior: "smooth"});
+    document.getElementById("count").textContent =
+      n + "項目にチェックが入っています。";
+  });
+});
+
+function goConsult() {
+  alert("無料写真相談は現在準備中です。");
 }
 </script>
+
 </body>
 </html>
