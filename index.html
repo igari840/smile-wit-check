@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smile Wit CHECK</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #edf3fa;
+  color: #173b60;
+  font-family: sans-serif;
+}
+main {
+  max-width: 480px;
+  margin: 20px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 20px;
+}
+h1 {
+  text-align: center;
+  color: #164c80;
+  font-size: 30px;
+}
+h2 {
+  text-align: center;
+  font-size: 21px;
+}
+.intro {
+  text-align: center;
+  line-height: 1.8;
+}
+.question {
+  background: #edf3fa;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.7;
+}
+input[type="checkbox"] {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+button {
+  width: 100%;
+  padding: 18px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #164c80;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+small {
+  display: block;
+  margin-top: 20px;
+  line-height: 1.8;
+  color: #666;
+}
+#result {
+  background: #fff8e7;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Smile Wit CHECK</h1>
+<h2>30秒 歯並びセルフチェック</h2>
+
+<p class="intro">
+未来の笑顔への第一歩！<br>
+気になる項目を選んでください。<br>
+氏名・メールアドレスの入力は不要です。
+</p>
+
+<div class="question">
+<label>
+<input type="checkbox">
+① 前歯の重なり・ガタガタが気になる
+</label>
+</div>
+
+<div class="question">
+<label>
+<input type="checkbox">
+② 前歯の出っ張りが気になる
+</label>
+</div>
+
+<div class="question">
+<label>
+<input type="checkbox">
+③ 歯と歯の隙間が気になる
+</label>
+</div>
+
+<div class="question">
+<label>
+<input type="checkbox">
+④ 上下の歯のかみ合わせが気になる
+</label>
+</div>
+
+<div class="question">
+<label>
+<input type="checkbox">
+⑤ 笑ったときの歯並びが気になる
+</label>
+</div>
+
+<button onclick="showResult()">
+チェック結果を見る
+</button>
+
+<section id="result" hidden>
+<h2>チェック結果</h2>
+<p id="resultText"></p>
+<p>
+歯並びについて気になることがございましたら、
+歯科医師にご相談ください。
+</p>
+</section>
+
+<small>
+※このチェックは診断を行うものではありません。<br>
+※チェック内容は医院に送信されません。
+</small>
+
+<footer>
+いがり歯科・矯正歯科クリニック<br>
+TEL：0246-62-7111
+</footer>
+</main>
+
+<script>
+function showResult() {
+  const count = document.querySelectorAll(
+    'input[type="checkbox"]:checked'
+  ).length;
+
+  document.getElementById("resultText").textContent =
+    count > 0
+    ? count + "項目にチェックがありました。"
+    : "気になる項目は選択されていません。";
+
+  const result = document.getElementById("result");
+  result.hidden = false;
+  result.scrollIntoView({behavior: "smooth"});
+}
+</script>
+</body>
+</html>
