@@ -74,5 +74,60 @@ footer {
 いがり歯科・矯正歯科クリニック
 </footer>
 </main>
+<script type="module">
+import { createClient } from
+"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm";
+
+const supabase = createClient(
+  "https://topocdhjumsxaarlfyzd.supabase.co",
+  "sb_publishable_L0uUodfLaU3FLjvQnU6rWw_yXKMRrdG",
+  {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false
+    }
+  }
+);
+
+const button = document.getElementById("login");
+const message = document.getElementById("message");
+
+button.disabled = false;
+button.textContent = "ログイン";
+
+button.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password");
+
+  if (!email || !password.value) {
+    message.textContent = "メールアドレスとパスワードを入力してください。";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "確認中です...";
+
+  try {
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: email,
+        password: password.value
+      });
+
+    if (error) {
+      message.textContent = "ログインできませんでした。";
+    } else {
+      await supabase.auth.signOut();
+      message.textContent = "ログイン認証に成功しました！";
+    }
+  } catch {
+    message.textContent = "通信エラーが発生しました。";
+  } finally {
+    password.value = "";
+    button.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
