@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Smile Wit CHECK 医院専用</title>
+<style>
+body {
+  background: #eaf1f8;
+  font-family: sans-serif;
+  color: #153d60;
+  margin: 0;
+  padding: 20px;
+}
+main {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #0001;
+}
+h1 {
+  text-align: center;
+  color: #164b80;
+}
+h2, footer {
+  text-align: center;
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0 20px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+input {
+  border: 1px solid #b5c5d5;
+}
+button {
+  background: #164b80;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  background: #8998a8;
+  cursor: default;
+}
+footer {
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Smile Wit CHECK</h1>
+<h2>医院専用管理画面</h2>
+<p>無料写真相談・受信管理システム</p>
+
+<label for="email">医院専用メールアドレス</label>
+<input id="email" type="email" autocomplete="username">
+
+<label for="password">パスワード</label>
+<input id="password" type="password" autocomplete="current-password">
+
+<button id="login" disabled>ログイン（準備中）</button>
+
+<p id="message"></p>
+<footer>
+いがり歯科・矯正歯科クリニック
+</footer>
+</main>
+</body>
+</html>
