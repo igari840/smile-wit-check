@@ -255,8 +255,8 @@ testButton.addEventListener("click", async () => {
     } else {
       alert("送信失敗：" + response.status);
     }
-  } catch {
-    alert("通信エラー");
+  } catch (error) {
+  alert("通信エラー：" + error.message);
   } finally {
     testButton.disabled = false;
   }
