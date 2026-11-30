@@ -120,32 +120,68 @@ button.addEventListener("click", async () => {
     } else {
    const result = await supabase
   .from("consultations")
-  .select("patient_name, email, concerns, message, created_at, status")
+  .select("patient_name, email, concerns, message, created_at, status, photo_paths")
   .eq("status", "test")
   .order("created_at", { ascending: false })
   .limit(50);
 
-await supabase.auth.signOut();
 
 if (result.error) {
   message.textContent = "相談一覧を取得できませんでした。";
 } else {
-  message.style.whiteSpace = "pre-wrap";
-  message.textContent =
-    "試験相談一覧：" + result.data.length + "件\n\n" +
-    result.data.map(row =>
-   row.patient_name + "\n" +
-"受信日時：" + new Date(row.created_at).toLocaleString("ja-JP") + "\n" +
-"メール：" + row.email + "\n" +
-"歯並び：" + (row.concerns || []).join("、") + "\n" +
-"相談内容：" + (row.message || "未入力")
-).join("\n--------------------\n");
+message.style.whiteSpace = "pre-wrap";
+message.textContent = "試験相談一覧：" + result.data.length + "件";
+
+for (const row of result.data) {
+  const section = document.createElement("section");
+  section.style.borderTop = "1px solid #ccc";
+  section.style.marginTop = "20px";
+  section.style.paddingTop = "15px";
+
+  const info = document.createElement("div");
+  info.textContent =
+    row.patient_name + "\n" +
+    "受信日時：" + new Date(row.created_at).toLocaleString("ja-JP") + "\n" +
+    "メール：" + row.email + "\n" +
+    "歯並び：" + (row.concerns || []).join("、") + "\n" +
+    "相談内容：" + (row.message || "未入力");
+
+  section.appendChild(info);
+  message.appendChild(section);
+
+  for (const path of (row.photo_paths || []).slice(0, 3)) {
+    const photo = await supabase.storage
+      .from("consultation-photos")
+      .download(path);
+
+    if (!photo.error && photo.data) {
+      const img = document.createElement("img");
+      const url = URL.createObjectURL(photo.data);
+      img.onload = img.onerror = () => URL.revokeObjectURL(url);
+      img.src = url;
+      img.alt = "相談写真";
+      img.style.width = "31%";
+      img.style.margin = "1%";
+      section.appendChild(img);
+    } else {
+      const notice = document.createElement("div");
+      notice.textContent = "写真を取得できませんでした。";
+      section.appendChild(notice);
+    }
+  }
+}
 }
     }
   } catch {
     message.textContent = "通信エラーが発生しました。";
   } finally {
-    password.value = "";
+  password.value = "";
+try {
+  const logout = await supabase.auth.signOut();
+  if (logout.error) throw logout.error;
+} catch {
+  message.textContent = "ログアウトに失敗しました。画面を閉じてください。";
+}
     button.disabled = false;
   }
 });
