@@ -221,7 +221,7 @@ testButton.addEventListener("click", async () => {
   data.append("patient_name", "テスト太郎");
   data.append("email", "test@example.com");
   data.append("consent", "true");
-
+　data.append("message", document.getElementById("message").value.trim());
   const photos = document.querySelectorAll('input[type="file"]');
 
   for (let i = 0; i < 3; i++) {
