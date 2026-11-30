@@ -190,11 +190,11 @@ try {
 
   const message = document.getElementById("message");
 
-  if (message && selected.length > 0 && !message.value) {
-    message.value = selected.map(
-      item => "・" + item
-    ).join("\n") + "\n\n";
-  }
+if (message && sessionStorage.getItem("smileWitConcerns") !== null) {
+  message.value = selected.length > 0
+    ? selected.map(item => "・" + item).join("\n") + "\n\n"
+    : "";
+}
 
   sessionStorage.removeItem("smileWitConcerns");
 } catch (error) {
@@ -227,7 +227,11 @@ testButton.addEventListener("click", async () => {
   for (let i = 0; i < 3; i++) {
     const file = photos[i]?.files[0];
     if (!file || file.size > 3000000 || file.type !== "image/jpeg") {
-      alert("3MB以内のJPEG写真を3枚選択してください。");
+    if (message && sessionStorage.getItem("smileWitConcerns") !== null) {
+  message.value = selected.length > 0
+    ? selected.map(item => "・" + item).join("\n") + "\n\n"
+    : "";
+}
       return;
     }
     data.append("photo" + (i + 1), file);
