@@ -72,9 +72,11 @@ button {
   border-radius: 12px;
   font-size: 18px;
   font-weight: bold;
+  cursor: pointer;
 }
 button:disabled {
   background: #8494a5;
+  cursor: default;
 }
 footer {
   text-align: center;
@@ -84,8 +86,32 @@ footer {
 p {
   line-height: 1.8;
 }
+#result {
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#result:empty {
+  display: none;
+}
+#result.info {
+  background: #edf3fa;
+  color: #173b60;
+}
+#result.success {
+  background: #e5f5e9;
+  color: #216b36;
+}
+#result.error {
+  background: #fff0f0;
+  color: #a02020;
+}
 </style>
 </head>
+
 <body>
 <main>
 
@@ -115,48 +141,56 @@ p {
 
 <label for="message">気になること・ご相談内容</label>
 <textarea id="message"
+maxlength="2000"
 placeholder="歯並びやかみ合わせについてご記入ください。"></textarea>
 
 <h2>写真の添付</h2>
 
-<p>写真は1枚につき3MB以内でお願いします。</p>
+<p>
+試験送信では、写真はJPEG形式（JPG）で、
+1枚につき3MB以内でお願いします。
+</p>
 
 <div class="photo">
 <label for="photo1">① 正面からの笑顔</label>
 <p>目元より上は写さないでください。</p>
 <input id="photo1" type="file"
-accept="image/jpeg,image/png,image/webp">
+accept="image/jpeg,.jpg,.jpeg">
 </div>
 
 <div class="photo">
 <label for="photo2">② 横顔</label>
 <p>目元より上は写さないでください。</p>
 <input id="photo2" type="file"
-accept="image/jpeg,image/png,image/webp">
+accept="image/jpeg,.jpg,.jpeg">
 </div>
 
 <div class="photo">
 <label for="photo3">③ 上下の前歯</label>
 <p>上下の歯のかみ合わせが分かる写真。</p>
 <input id="photo3" type="file"
-accept="image/jpeg,image/png,image/webp">
+accept="image/jpeg,.jpg,.jpeg">
 </div>
 
 <div class="notice">
 <strong>ご相談にあたって</strong>
+
 <p>
 ・写真相談は簡易アドバイスであり、
 確定診断を行うものではありません。
 </p>
+
 <p>
 ・最終的な診断は、歯並び・かみ合わせ・
 顔面とのバランス・顎の骨格などを総合的に考慮し、
 必要な検査を行った上で歯科医師が判断します。
 </p>
+
 <p>
 ・個人情報および写真は、相談への回答や
 必要な連絡のために使用します。
 </p>
+
 <p>
 ・インターネットを利用した情報送信には
 一定のリスクがあります。
@@ -164,13 +198,15 @@ accept="image/jpeg,image/png,image/webp">
 </div>
 
 <label>
-<input type="checkbox">
+<input id="consent" type="checkbox">
 上記の内容を確認し、同意します。
 </label>
 
-<button type="button">
-無料写真相談を送信する（準備中）
+<button id="testButton" type="button" disabled>
+試験送信（医院専用）
 </button>
+
+<div id="result" role="status" aria-live="polite"></div>
 
 <p style="text-align:center;">
 <a href="index.html">セルフチェックに戻る</a>
@@ -182,86 +218,208 @@ TEL：0246-62-7111
 </footer>
 
 </main>
+
 <script>
+
+const message = document.getElementById("message");
+const testButton = document.getElementById("testButton");
+const resultBox = document.getElementById("result");
+
+function showResult(text, type) {
+  resultBox.textContent = text;
+  resultBox.className = type;
+}
+
 try {
-  const selected = JSON.parse(
-    sessionStorage.getItem("smileWitConcerns") || "[]"
-  );
+  const stored = sessionStorage.getItem("smileWitConcerns");
 
-  const message = document.getElementById("message");
+  if (stored !== null) {
+    const selected = JSON.parse(stored);
 
-if (message && sessionStorage.getItem("smileWitConcerns") !== null) {
-  message.value = selected.length > 0
-    ? selected.map(item => "・" + item).join("\n") + "\n\n"
-    : "";
-}
+    if (Array.isArray(selected)) {
+      message.value = selected
+        .filter(item => typeof item === "string")
+        .map(item => "・" + item)
+        .join("\n")
+        .slice(0, 2000);
+    }
 
-  sessionStorage.removeItem("smileWitConcerns");
+    sessionStorage.removeItem("smileWitConcerns");
+  }
 } catch (error) {
-  console.error(error);
+  console.error("選択結果の読み込みエラー", error);
 }
-const testButton = document.querySelector("button");
 
-testButton.textContent = "試験送信（医院専用）";
 testButton.disabled = false;
 
+let sending = false;
+
 testButton.addEventListener("click", async (event) => {
+
   event.preventDefault();
-  if (document.getElementById("name").value !== "テスト太郎" ||
-      document.getElementById("email").value !== "test@example.com") {
-    alert("テスト専用です。実際の患者情報は送信できません。");
+
+  if (sending) return;
+
+  showResult("", "");
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+
+  if (name !== "テスト太郎" ||
+      email !== "test@example.com") {
+    showResult(
+      "テスト専用です。名前はテスト太郎、メールはtest@example.comを使用してください。",
+      "error"
+    );
     return;
   }
 
-  if (!document.querySelector('input[type="checkbox"]').checked) {
-    alert("同意欄をチェックしてください。");
+  if (phone !== "") {
+    showResult(
+      "試験送信では携帯電話番号を入力しないでください。",
+      "error"
+    );
+    return;
+  }
+
+  if (!document.getElementById("consent").checked) {
+    showResult("同意欄をチェックしてください。", "error");
     return;
   }
 
   const data = new FormData();
+
   data.append("patient_name", "テスト太郎");
   data.append("email", "test@example.com");
   data.append("consent", "true");
-　data.append("message", document.getElementById("message").value.trim());
-  const photos = document.querySelectorAll('input[type="file"]');
+  data.append("message", message.value.trim());
 
-  for (let i = 0; i < 3; i++) {
-    const file = photos[i]?.files[0];
-    if (!file || file.size > 3000000 || file.type !== "image/jpeg") {
- alert("写真" + (i + 1) + "：" + (file ? file.size + "バイト／形式：" + file.type : "未選択"));
+  for (let i = 1; i <= 3; i++) {
+
+    const file = document.getElementById("photo" + i).files[0];
+
+    if (!file) {
+      showResult(
+        "写真" + i + "が選択されていません。",
+        "error"
+      );
       return;
     }
-    data.append("photo" + (i + 1), file);
+
+    if (file.size === 0 || file.size > 3000000) {
+      showResult(
+        "写真" + i + "の容量を確認してください。現在：" +
+        (file.size / 1000000).toFixed(2) + "MB",
+        "error"
+      );
+      return;
+    }
+
+    if (file.type !== "image/jpeg") {
+      showResult(
+        "写真" + i + "はJPEG形式ではありません。形式：" +
+        (file.type || "不明"),
+        "error"
+      );
+      return;
+    }
+
+    data.append("photo" + i, file);
   }
 
   const secret = prompt("医院専用の試験パスワード");
-  if (!secret) return;
 
+  if (!secret) {
+    showResult("試験送信を中止しました。", "info");
+    return;
+  }
+
+  sending = true;
   testButton.disabled = true;
+  testButton.textContent = "送信中です…";
+
+  showResult(
+    "写真3枚と相談内容を送信しています。画面を閉じずにお待ちください。",
+    "info"
+  );
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 60000);
 
   try {
+
     const response = await fetch(
       "https://topocdhjumsxaarlfyzd.supabase.co/functions/v1/submit-consultation",
       {
         method: "POST",
-        headers: { "x-test-secret": secret },
-        body: data
+        headers: {
+          "x-test-secret": secret
+        },
+        body: data,
+        signal: controller.signal
       }
     );
 
-    const result = await response.json();
+    const responseText = await response.text();
+
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error(
+        "サーバーの応答形式が正しくありません。HTTP " +
+        response.status
+      );
+    }
 
     if (response.ok && result.success) {
-      alert("試験送信に成功しました！");
+
+      showResult(
+        "試験送信に成功しました！ Supabaseの保存結果を確認してください。",
+        "success"
+      );
+
     } else {
-      alert("送信失敗：" + response.status);
+
+      showResult(
+        "送信失敗：HTTP " + response.status,
+        "error"
+      );
     }
+
   } catch (error) {
-  alert("通信エラー：" + error.message);
+
+    if (error.name === "AbortError") {
+
+      showResult(
+        "60秒以内に応答がありませんでした。再送信する前にSupabaseの保存結果を確認してください。",
+        "error"
+      );
+
+    } else {
+
+      showResult(
+        "通信エラー：" + error.message,
+        "error"
+      );
+    }
+
   } finally {
+
+    clearTimeout(timeout);
+
+    sending = false;
     testButton.disabled = false;
+    testButton.textContent = "試験送信（医院専用）";
   }
+
 });
+
 </script>
 </body>
 </html>
