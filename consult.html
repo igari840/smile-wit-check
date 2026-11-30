@@ -224,7 +224,7 @@ TEL：0246-62-7111
 const message = document.getElementById("message");
 const testButton = document.getElementById("testButton");
 const resultBox = document.getElementById("result");
-
+let selectedConcerns = [];
 function showResult(text, type) {
   resultBox.textContent = text;
   resultBox.className = type;
@@ -237,6 +237,7 @@ try {
     const selected = JSON.parse(stored);
 
     if (Array.isArray(selected)) {
+    selectedConcerns = selected.filter(item => typeof item === "string");
       message.value = selected
         .filter(item => typeof item === "string")
         .map(item => "・" + item)
@@ -294,7 +295,7 @@ testButton.addEventListener("click", async (event) => {
   data.append("email", "test@example.com");
   data.append("consent", "true");
   data.append("message", message.value.trim());
-
+  data.append("concerns", JSON.stringify(selectedConcerns));
   for (let i = 1; i <= 3; i++) {
 
     const file = document.getElementById("photo" + i).files[0];
