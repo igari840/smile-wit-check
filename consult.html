@@ -205,7 +205,8 @@ const testButton = document.querySelector("button");
 testButton.textContent = "試験送信（医院専用）";
 testButton.disabled = false;
 
-testButton.addEventListener("click", async () => {
+testButton.addEventListener("click", async (event) => {
+  event.preventDefault();
   if (document.getElementById("name").value !== "テスト太郎" ||
       document.getElementById("email").value !== "test@example.com") {
     alert("テスト専用です。実際の患者情報は送信できません。");
