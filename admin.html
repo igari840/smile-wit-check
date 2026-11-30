@@ -120,7 +120,7 @@ button.addEventListener("click", async () => {
     } else {
    const result = await supabase
   .from("consultations")
-  .select("patient_name, created_at, status")
+  .select("patient_name, email, concerns, message, created_at, status")
   .eq("status", "test")
   .order("created_at", { ascending: false })
   .limit(50);
@@ -134,9 +134,12 @@ if (result.error) {
   message.textContent =
     "試験相談一覧：" + result.data.length + "件\n\n" +
     result.data.map(row =>
-      row.patient_name + "　" +
-      new Date(row.created_at).toLocaleString("ja-JP")
-    ).join("\n");
+   row.patient_name + "\n" +
+"受信日時：" + new Date(row.created_at).toLocaleString("ja-JP") + "\n" +
+"メール：" + row.email + "\n" +
+"歯並び：" + (row.concerns || []).join("、") + "\n" +
+"相談内容：" + (row.message || "未入力")
+).join("\n--------------------\n");
 }
     }
   } catch {
