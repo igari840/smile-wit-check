@@ -70,6 +70,9 @@ footer {
 <button id="login" disabled>ログイン（準備中）</button>
 
 <p id="message"></p>
+  <button id="logout" type="button" hidden>
+  閲覧終了・ログアウト
+</button> 
 <footer>
 いがり歯科・矯正歯科クリニック
 </footer>
@@ -92,6 +95,14 @@ const supabase = createClient(
 
 const button = document.getElementById("login");
 const message = document.getElementById("message");
+const logout = document.getElementById("logout");
+
+logout.onclick = async () => {
+  message.textContent = "";
+  logout.hidden = true;
+  await supabase.auth.signOut();
+  location.reload();
+};
 
 button.disabled = false;
 button.textContent = "ログイン";
@@ -189,6 +200,7 @@ try {
   message.textContent = "ログアウトに失敗しました。画面を閉じてください。";
 }
     button.disabled = false;
+    logout.hidden = false;
   }
 });
 </script>
