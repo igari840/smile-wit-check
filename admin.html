@@ -118,8 +118,26 @@ button.addEventListener("click", async () => {
     if (error) {
       message.textContent = "ログインできませんでした。";
     } else {
-      await supabase.auth.signOut();
-      message.textContent = "ログイン認証に成功しました！";
+   const result = await supabase
+  .from("consultations")
+  .select("patient_name, created_at, status")
+  .eq("status", "test")
+  .order("created_at", { ascending: false })
+  .limit(50);
+
+await supabase.auth.signOut();
+
+if (result.error) {
+  message.textContent = "相談一覧を取得できませんでした。";
+} else {
+  message.style.whiteSpace = "pre-wrap";
+  message.textContent =
+    "試験相談一覧：" + result.data.length + "件\n\n" +
+    result.data.map(row =>
+      row.patient_name + "　" +
+      new Date(row.created_at).toLocaleString("ja-JP")
+    ).join("\n");
+}
     }
   } catch {
     message.textContent = "通信エラーが発生しました。";
