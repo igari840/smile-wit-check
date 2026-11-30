@@ -162,6 +162,12 @@ for (const row of result.data) {
       img.alt = "相談写真";
       img.style.width = "31%";
       img.style.margin = "1%";
+      img.style.cursor = "zoom-in";
+img.onclick = () => {
+  const enlarged = img.style.width === "100%";
+  img.style.width = enlarged ? "31%" : "100%";
+  img.style.cursor = enlarged ? "zoom-in" : "zoom-out";
+};
       section.appendChild(img);
     } else {
       const notice = document.createElement("div");
