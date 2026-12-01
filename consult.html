@@ -265,22 +265,20 @@ testButton.addEventListener("click", async (event) => {
   const email = document.getElementById("email").value.trim();
   const phone = document.getElementById("phone").value.trim();
 
-  if (name !== "テスト太郎" ||
-      email !== "test@example.com") {
-    showResult(
-      "テスト専用です。名前はテスト太郎、メールはtest@example.comを使用してください。",
-      "error"
-    );
-    return;
-  }
+  if (!name || name.length > 100) {
+  showResult("氏名を正しく入力してください。", "error");
+  return;
+}
 
-  if (phone !== "") {
-    showResult(
-      "試験送信では携帯電話番号を入力しないでください。",
-      "error"
-    );
-    return;
-  }
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+  showResult("メールアドレスを正しく入力してください。", "error");
+  return;
+}
+
+if (phone && !/^[0-9０-９+() -]{10,20}$/.test(phone)) {
+  showResult("電話番号を正しく入力してください。", "error");
+  return;
+}
 
   if (!document.getElementById("consent").checked) {
     showResult("同意欄をチェックしてください。", "error");
@@ -289,8 +287,9 @@ testButton.addEventListener("click", async (event) => {
 
   const data = new FormData();
 
-  data.append("patient_name", "テスト太郎");
-  data.append("email", "test@example.com");
+  data.append("patient_name", name);
+　data.append("email", email);
+　data.append("phone", phone);
   data.append("consent", "true");
   data.append("message", message.value.trim());
   data.append("concerns", JSON.stringify(selectedConcerns));
