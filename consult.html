@@ -238,11 +238,9 @@ try {
 
     if (Array.isArray(selected)) {
     selectedConcerns = selected.filter(item => typeof item === "string");
-      message.value = selected
-        .filter(item => typeof item === "string")
-        .map(item => "・" + item)
-        .join("\n")
-        .slice(0, 2000);
+  if (Array.isArray(selected)) {
+  selectedConcerns = selected.filter(item => typeof item === "string");
+}
     }
 
     sessionStorage.removeItem("smileWitConcerns");
