@@ -111,7 +111,7 @@ p {
 }
 </style>
 </head>
-
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <body>
 <main>
 
@@ -201,9 +201,9 @@ accept="image/jpeg,.jpg,.jpeg">
 <input id="consent" type="checkbox">
 上記の内容を確認し、同意します。
 </label>
-
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGbMZkJGiNubNpHj"></div>
 <button id="testButton" type="button" disabled>
-試験送信（医院専用）
+試験送信（医院専用）　
 </button>
 
 <div id="result" role="status" aria-live="polite"></div>
@@ -286,7 +286,16 @@ if (phone && !/^[0-9０-９+() -]{10,20}$/.test(phone)) {
   }
 
   const data = new FormData();
+const token = document.querySelector(
+  '[name="cf-turnstile-response"]'
+)?.value;
 
+if (!token) {
+  showResult("安全確認が完了するまでお待ちください。", "error");
+  return;
+}
+
+data.append("cf-turnstile-response", token);
   data.append("patient_name", name);
 　data.append("email", email);
 　data.append("phone", phone);
@@ -410,7 +419,9 @@ if (phone && !/^[0-9０-９+() -]{10,20}$/.test(phone)) {
   } finally {
 
     clearTimeout(timeout);
-
+if (window.turnstile) {
+  window.turnstile.reset();
+}
     sending = false;
     testButton.disabled = false;
     testButton.textContent = "試験送信（医院専用）";
