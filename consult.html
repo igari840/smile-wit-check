@@ -177,8 +177,9 @@ placeholder="歯並びやかみ合わせについてご記入ください。"></
   </p>
 </div>
 <p>
-試験送信では、写真はJPEG形式（JPG）で、
-1枚につき3MB以内でお願いします。
+スマートフォンで撮影したJPEG写真をそのまま選択できます。
+写真は1枚20MB以内で、自動圧縮して送信します。
+ご自身で容量を小さくする必要はありません。
 </p>
 
 <div class="photo">
@@ -283,7 +284,49 @@ document.getElementById("concernDisplay").textContent =
     ? selectedConcerns.join("・")
     : "選択項目なし";
 testButton.disabled = false;
+async function compressPhoto(file) {
+  if (!file || file.size === 0 || file.size > 20000000) {
+    throw new Error("写真は1枚20MB以内にしてください。");
+  }
 
+  const url = URL.createObjectURL(file);
+
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+
+    const scale = Math.min(
+      1, 2000 / Math.max(img.width, img.height)
+    );
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.width * scale));
+    canvas.height = Math.max(1, Math.round(img.height * scale));
+
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    for (const quality of [0.92, 0.85, 0.78, 0.70]) {
+      const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, "image/jpeg", quality)
+      );
+
+      if (blob && blob.size <= 1000000) {
+        return new File([blob], "photo.jpg", {
+          type: "image/jpeg"
+        });
+      }
+    }
+
+    throw new Error("写真を圧縮できませんでした。");
+
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 let sending = false;
 
 testButton.addEventListener("click", async (event) => {
@@ -347,25 +390,34 @@ data.append("cf-turnstile-response", token);
       return;
     }
 
-    if (file.size === 0 || file.size > 3000000) {
+       sending = true;
+    testButton.disabled = true;
+
+    showResult(
+      "写真" + i + "を自動圧縮しています…",
+      "info"
+    );
+
+    try {
+      const compressed = await compressPhoto(file);
+
+      data.append(
+        "photo" + i,
+        compressed,
+        "photo" + i + ".jpg"
+      );
+
+    } catch (error) {
       showResult(
-        "写真" + i + "の容量を確認してください。現在：" +
-        (file.size / 1000000).toFixed(2) + "MB",
+        "写真" + i + "を変換できませんでした。JPEG写真を選び直してください。",
         "error"
       );
       return;
-    }
 
-    if (file.type !== "image/jpeg") {
-      showResult(
-        "写真" + i + "はJPEG形式ではありません。形式：" +
-        (file.type || "不明"),
-        "error"
-      );
-      return;
+    } finally {
+      sending = false;
+      testButton.disabled = false;
     }
-
-    data.append("photo" + i, file);
   }
 
   const secret = prompt("医院専用の試験パスワード");
