@@ -360,7 +360,12 @@ if (phone && !/^[0-9０-９+() -]{10,20}$/.test(phone)) {
     showResult("同意欄をチェックしてください。", "error");
     return;
   }
+  const secret = prompt("医院専用の試験パスワード");
 
+  if (!secret) {
+    showResult("試験送信を中止しました。", "info");
+    return;
+  }
   const data = new FormData();
 const token = document.querySelector(
   '[name="cf-turnstile-response"]'
@@ -387,7 +392,9 @@ data.append("cf-turnstile-response", token);
         "写真" + i + "が選択されていません。",
         "error"
       );
-      return;
+    sending = false;
+testButton.disabled = false;
+return;
     }
 
        sending = true;
@@ -412,20 +419,14 @@ data.append("cf-turnstile-response", token);
         "写真" + i + "を変換できませんでした。JPEG写真を選び直してください。",
         "error"
       );
-      return;
+     sending = false;
+testButton.disabled = false;
+return;
 
-    } finally {
-      sending = false;
-      testButton.disabled = false;
     }
   }
 
-  const secret = prompt("医院専用の試験パスワード");
 
-  if (!secret) {
-    showResult("試験送信を中止しました。", "info");
-    return;
-  }
 
   sending = true;
   testButton.disabled = true;
