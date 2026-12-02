@@ -98,10 +98,17 @@ const message = document.getElementById("message");
 const logout = document.getElementById("logout");
 
 logout.onclick = async () => {
-  message.textContent = "";
+  message.replaceChildren();
+  document.getElementById("email").value = "";
+  document.getElementById("password").value = "";
   logout.hidden = true;
-  await supabase.auth.signOut();
-  location.reload();
+  button.disabled = true;
+
+  try {
+    await supabase.auth.signOut();
+  } finally {
+    location.reload();
+  }
 };
 
 button.disabled = false;
@@ -158,6 +165,31 @@ for (const row of result.data) {
     "相談内容：" + (row.message || "未入力");
 
   section.appendChild(info);
+    const replyButton = document.createElement("button");
+
+  replyButton.textContent = "相談者へメール返信";
+
+  replyButton.style.background = "#237b65";
+  replyButton.style.marginTop = "12px";
+  replyButton.style.marginBottom = "12px";
+
+  replyButton.onclick = () => {
+    const subject = "Smile Wit CHECK 無料写真相談";
+
+    const body =
+      row.patient_name + " 様\n\n" +
+      "このたびは無料写真相談をご利用いただき、ありがとうございます。\n\n" +
+      "お送りいただいた写真について、簡易アドバイスをいたします。\n\n\n" +
+      "いがり歯科・矯正歯科クリニック\n" +
+      "TEL：0246-62-7111";
+
+    location.href =
+      "mailto:" + encodeURIComponent(row.email) +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  };
+
+  section.appendChild(replyButton);
   message.appendChild(section);
 
   for (const path of (row.photo_paths || []).slice(0, 3)) {
