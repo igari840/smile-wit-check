@@ -136,7 +136,13 @@ p {
 
 <h1>Smile Wit CHECK</h1>
 <h2>歯科医師による無料写真相談</h2>
+<p style="text-align:center; font-weight:bold; color:#237b65;">
+東北の湘南・植田東田から、未来の笑顔への第一歩！
+</p>
 
+<div class="notice" style="font-size:16px; font-weight:bold;">
+当院（いわき市植田東田）への通院が可能な方を対象とした無料写真相談です。
+</div>
 <p>
 歯並びやかみ合わせについて、
 気になることをご相談ください。
@@ -227,7 +233,13 @@ accept="image/jpeg,.jpg,.jpeg">
 一定のリスクがあります。
 </p>
 </div>
-
+<div class="notice">
+  <strong>無料写真相談のご利用条件（必須）</strong>
+  <label>
+    <input id="visitPossible" type="checkbox">
+    東北の湘南・植田東田の、いがり歯科・矯正歯科クリニックへの通院が可能です。
+  </label>
+</div>
 <label>
 <input id="consent" type="checkbox">
 上記の内容を確認し、同意します。
@@ -355,7 +367,13 @@ if (phone && !/^[0-9０-９+() -]{10,20}$/.test(phone)) {
   showResult("電話番号を正しく入力してください。", "error");
   return;
 }
-
+if (!document.getElementById("visitPossible").checked) {
+  showResult(
+    "当院への通院が可能であることをご確認ください。",
+    "error"
+  );
+  return;
+}
   if (!document.getElementById("consent").checked) {
     showResult("同意欄をチェックしてください。", "error");
     return;
@@ -381,6 +399,7 @@ data.append("cf-turnstile-response", token);
 　data.append("email", email);
 　data.append("phone", phone);
   data.append("consent", "true");
+  data.append("visit_possible", "true");
   data.append("message", message.value.trim());
   data.append("concerns", JSON.stringify(selectedConcerns));
   for (let i = 1; i <= 3; i++) {
