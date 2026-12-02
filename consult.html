@@ -109,6 +109,25 @@ p {
   background: #fff0f0;
   color: #a02020;
 }
+@media (max-width: 600px) {
+  main {
+    margin: 8px;
+    padding: 16px;
+    border-radius: 15px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  .photo {
+    padding: 12px;
+  }
+  button {
+    font-size: 17px;
+  }
+}  
 </style>
 </head>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -138,14 +157,25 @@ p {
 
 <label for="phone">携帯電話番号（任意）</label>
 <input id="phone" type="tel">
-
+<div class="photo">
+  <strong>セルフチェックの選択結果</strong>
+  <p id="concernDisplay">選択項目なし</p>
+</div>
 <label for="message">気になること・ご相談内容</label>
 <textarea id="message"
 maxlength="2000"
 placeholder="歯並びやかみ合わせについてご記入ください。"></textarea>
 
 <h2>写真の添付</h2>
-
+<div class="notice">
+  <strong>きれいに撮影するためのポイント</strong>
+  <p>
+  ・明るい場所で撮影してください。<br>
+  ・加工や美肌フィルターは使用しないでください。<br>
+  ・歯並びがはっきり分かるように撮影してください。<br>
+  ・目元より上は写さないでください。
+  </p>
+</div>
 <p>
 試験送信では、写真はJPEG形式（JPG）で、
 1枚につき3MB以内でお願いします。
@@ -248,7 +278,10 @@ try {
 } catch (error) {
   console.error("選択結果の読み込みエラー", error);
 }
-
+document.getElementById("concernDisplay").textContent =
+  selectedConcerns.length > 0
+    ? selectedConcerns.join("・")
+    : "選択項目なし";
 testButton.disabled = false;
 
 let sending = false;
@@ -387,16 +420,45 @@ data.append("cf-turnstile-response", token);
     if (response.ok && result.success) {
 
       showResult(
-        "試験送信に成功しました！ Supabaseの保存結果を確認してください。",
+        "試験送信が完了しました！未来の笑顔への第一歩です。医院専用管理画面で受信内容をご確認ください。",
         "success"
+      );
+
+       } else if (response.status === 429) {
+
+      showResult(
+        "送信回数の上限に達しました。時間をおいてから再度お試しください。",
+        "error"
+      );
+
+    } else if (response.status === 403) {
+
+      showResult(
+        "安全確認ができませんでした。もう一度ロボット認証を行ってください。",
+        "error"
+      );
+
+    } else if (response.status === 401) {
+
+      showResult(
+        "医院専用の試験パスワードをご確認ください。",
+        "error"
+      );
+
+    } else if (response.status === 413) {
+
+      showResult(
+        "写真の容量が大きすぎます。1枚3MB以内にしてください。",
+        "error"
       );
 
     } else {
 
       showResult(
-        "送信失敗：HTTP " + response.status,
+        "送信できませんでした。HTTP " + response.status,
         "error"
       );
+
     }
 
   } catch (error) {
