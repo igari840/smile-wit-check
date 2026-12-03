@@ -59,7 +59,7 @@ footer {
 <main>
 <h1>Smile Wit CHECK</h1>
 <h2>医院専用管理画面</h2>
-<p>無料写真相談・受信管理システム</p>
+<p>無料永久歯矯正相談・受信管理システム</p>
 
 <label for="email">医院専用メールアドレス</label>
 <input id="email" type="email" autocomplete="username">
@@ -165,6 +165,13 @@ for (const row of result.data) {
     "相談内容：" + (row.message || "未入力");
 
   section.appendChild(info);
+
+if (!row.photo_paths || row.photo_paths.length === 0) {
+  const notice = document.createElement("div");
+  notice.textContent = "写真添付なし";
+  notice.style.color = "#777";
+  section.appendChild(notice);
+}
     const replyButton = document.createElement("button");
 
   replyButton.textContent = "相談者へメール返信";
@@ -174,12 +181,12 @@ for (const row of result.data) {
   replyButton.style.marginBottom = "12px";
 
   replyButton.onclick = () => {
-    const subject = "Smile Wit CHECK 無料写真相談";
+    const subject = "Smile Wit CHECK 無料永久歯矯正相談";
 
     const body =
       row.patient_name + " 様\n\n" +
-      "このたびは無料写真相談をご利用いただき、ありがとうございます。\n\n" +
-      "お送りいただいた写真について、簡易アドバイスをいたします。\n\n\n" +
+      "このたびは、無料永久歯矯正相談をご利用いただき、ありがとうございます。\n\n" +
+      "お送りいただいたご相談内容をもとに、簡易アドバイスをいたします。\n\n\n" +
       "いがり歯科・矯正歯科クリニック\n" +
       "TEL：0246-62-7111";
 
