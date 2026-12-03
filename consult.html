@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smile Wit CHECK 無料写真相談</title>
+<title>Smile Wit CHECK 無料永久歯矯正相談</title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -135,7 +135,12 @@ p {
 <main>
 
 <h1>Smile Wit CHECK</h1>
-<h2>歯科医師による無料写真相談</h2>
+<h2>歯科医師による無料矯正相談</h2>
+
+<p style="text-align:center; color:#237b65; font-weight:bold;">
+ご自身の写真がなくても相談できます！<br>
+写真添付はご希望の方のみです。
+</p>
 <p style="text-align:center; font-weight:bold; color:#237b65;">
 東北の湘南・植田東田から、未来の笑顔への第一歩！
 </p>
@@ -146,8 +151,9 @@ p {
 <p>
 歯並びやかみ合わせについて、
 気になることをご相談ください。
-歯科医師が写真を確認し、
+歯科医師が選択された歯並びやご相談内容を確認し、
 メールで簡易アドバイスをいたします。
+写真を添付された方には、写真も参考にいたします。
 </p>
 
 <div class="notice">
@@ -172,7 +178,13 @@ p {
 maxlength="2000"
 placeholder="歯並びやかみ合わせについてご記入ください。"></textarea>
 
-<h2>写真の添付</h2>
+<h2>写真の添付（希望者のみ）</h2>
+
+<div class="notice" style="font-size:15px;">
+写真を添付しなくても無料相談ができます。<br>
+より具体的なアドバイスをご希望の方は、
+ご自身の写真3枚を添付してください。
+</div>
 <div class="notice">
   <strong>きれいに撮影するためのポイント</strong>
   <p>
@@ -402,7 +414,18 @@ data.append("cf-turnstile-response", token);
   data.append("visit_possible", "true");
   data.append("message", message.value.trim());
   data.append("concerns", JSON.stringify(selectedConcerns));
-  for (let i = 1; i <= 3; i++) {
+  const photoCount = [1, 2, 3].filter(i =>
+  document.getElementById("photo" + i).files.length > 0
+).length;
+
+if (photoCount !== 0 && photoCount !== 3) {
+  showResult(
+    "写真を添付する場合は3枚すべてを選択してください。写真なしでも相談できます。",
+    "error"
+  );
+  return;
+}
+ for (let i = 1; i <= photoCount; i++) {
 
     const file = document.getElementById("photo" + i).files[0];
 
@@ -451,10 +474,10 @@ return;
   testButton.disabled = true;
   testButton.textContent = "送信中です…";
 
-  showResult(
-    "写真3枚と相談内容を送信しています。画面を閉じずにお待ちください。",
-    "info"
-  );
+ showResult(
+  "ご相談内容を送信しています。画面を閉じずにお待ちください。",
+  "info"
+);
 
   const controller = new AbortController();
 
