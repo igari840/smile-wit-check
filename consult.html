@@ -146,7 +146,7 @@ p {
 </p>
 
 <div class="notice" style="font-size:16px; font-weight:bold;">
-当院（いわき市植田東田）への通院が可能な方を対象とした無料写真相談です。
+当院（いわき市植田東田）への通院が可能な方を対象とした無料永久歯矯正相談です。
 </div>
 <p>
 歯並びやかみ合わせについて、
@@ -225,7 +225,7 @@ accept="image/jpeg,.jpg,.jpeg">
 <strong>ご相談にあたって</strong>
 
 <p>
-・写真相談は簡易アドバイスであり、
+・無料永久歯矯正相談は簡易アドバイスであり、
 確定診断を行うものではありません。
 </p>
 
@@ -246,7 +246,7 @@ accept="image/jpeg,.jpg,.jpeg">
 </p>
 </div>
 <div class="notice">
-  <strong>無料写真相談のご利用条件（必須）</strong>
+  <strong>無料永久歯矯正相談のご利用条件（必須）</strong>
   <label>
     <input id="visitPossible" type="checkbox">
     東北の湘南・植田東田の、いがり歯科・矯正歯科クリニックへの通院が可能です。
@@ -550,7 +550,9 @@ return;
     } else {
 
       showResult(
-        "送信できませんでした。HTTP " + response.status,
+      response.status === 400
+  ? "入力内容をご確認ください。歯並びの選択、相談内容の入力、または写真3枚の添付をお願いします。"
+  : "送信できませんでした。HTTP " + response.status,
         "error"
       );
 
