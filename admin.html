@@ -139,7 +139,7 @@ button.addEventListener("click", async () => {
    const result = await supabase
   .from("consultations")
   .select("id, patient_name, email, concerns, message, created_at, status, photo_paths")
-  .eq("status", "test")
+  .eq("status", "new")
   .order("created_at", { ascending: false })
   .limit(50);
 
@@ -148,7 +148,7 @@ if (result.error) {
   message.textContent = "相談一覧を取得できませんでした。";
 } else {
 message.style.whiteSpace = "pre-wrap";
-message.textContent = "試験相談一覧：" + result.data.length + "件";
+message.textContent = "新規相談一覧：" + result.data.length + "件";
 
 for (const row of result.data) {
   const section = document.createElement("section");
