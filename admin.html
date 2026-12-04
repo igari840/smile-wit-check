@@ -254,7 +254,8 @@ deleteButton.onclick = async () => {
     }
 
     section.remove();
-    alert("相談内容と写真を削除しました。");
+   await new Promise(resolve => setTimeout(resolve, 200));
+alert("相談内容と写真を削除しました。");
     location.reload();
 
   } catch {
