@@ -157,8 +157,7 @@ p {
 </p>
 
 <div class="notice">
-現在は準備中の試作画面です。
-実際の個人情報や患者さんの写真は入力しないでください。
+ご相談内容や写真は、当院での矯正相談への回答および必要な連絡のために使用します。
 </div>
 
 <label for="name">お名前（必須）</label>
@@ -258,7 +257,7 @@ accept="image/jpeg,.jpg,.jpeg">
 </label>
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGbMZkJGiNubNpHj"></div>
 <button id="testButton" type="button" disabled>
-試験送信（医院専用）　
+無料矯正相談を送信する
 </button>
 
 <div id="result" role="status" aria-live="polite"></div>
@@ -291,12 +290,9 @@ try {
   if (stored !== null) {
     const selected = JSON.parse(stored);
 
-    if (Array.isArray(selected)) {
-    selectedConcerns = selected.filter(item => typeof item === "string");
   if (Array.isArray(selected)) {
   selectedConcerns = selected.filter(item => typeof item === "string");
 }
-    }
 
     sessionStorage.removeItem("smileWitConcerns");
   }
@@ -390,13 +386,7 @@ if (!document.getElementById("visitPossible").checked) {
     showResult("同意欄をチェックしてください。", "error");
     return;
   }
-  const secret = prompt("医院専用の試験パスワード");
-
-  if (!secret) {
-    showResult("試験送信を中止しました。", "info");
-    return;
-  }
-  const data = new FormData();
+const data = new FormData();
 const token = document.querySelector(
   '[name="cf-turnstile-response"]'
 )?.value;
@@ -490,11 +480,8 @@ return;
     const response = await fetch(
       "https://topocdhjumsxaarlfyzd.supabase.co/functions/v1/submit-consultation",
       {
-        method: "POST",
-        headers: {
-          "x-test-secret": secret
-        },
-        body: data,
+    method: "POST",
+　　body: data,
         signal: controller.signal
       }
     );
@@ -514,10 +501,10 @@ return;
 
     if (response.ok && result.success) {
 
-      showResult(
-        "試験送信が完了しました！未来の笑顔への第一歩です。医院専用管理画面で受信内容をご確認ください。",
-        "success"
-      );
+    showResult(
+  "ご相談を受け付けました！ありがとうございます。歯科医師が内容を確認し、メールでご回答いたします。未来の笑顔への第一歩です！",
+  "success"
+);
 
        } else if (response.status === 429) {
 
@@ -536,14 +523,14 @@ return;
     } else if (response.status === 401) {
 
       showResult(
-        "医院専用の試験パスワードをご確認ください。",
+      "送信時に認証エラーが発生しました。時間をおいて再度お試しください。",
         "error"
       );
 
     } else if (response.status === 413) {
 
       showResult(
-        "写真の容量が大きすぎます。1枚3MB以内にしてください。",
+      "写真の送信容量が上限を超えました。容量の小さいJPEG写真を選び直してください。",
         "error"
       );
 
@@ -563,7 +550,7 @@ return;
     if (error.name === "AbortError") {
 
       showResult(
-        "60秒以内に応答がありませんでした。再送信する前にSupabaseの保存結果を確認してください。",
+      "送信結果を確認できませんでした。再送信せず、お手数ですが当院（0246-62-7111）へお問い合わせください。",
         "error"
       );
 
@@ -583,7 +570,7 @@ if (window.turnstile) {
 }
     sending = false;
     testButton.disabled = false;
-    testButton.textContent = "試験送信（医院専用）";
+   testButton.textContent = "無料矯正相談を送信する";
   }
 
 });
