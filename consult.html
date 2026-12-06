@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -127,123 +126,91 @@ p {
   button {
     font-size: 17px;
   }
-}  
+}
 </style>
-</head>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
 <body>
 <main>
-
 <h1>Smile Wit CHECK</h1>
 <h2>歯科医師による無料矯正相談</h2>
-
-<p style="text-align:center; color:#237b65; font-weight:bold;">
-ご自身の写真がなくても相談できます！<br>
-写真添付はご希望の方のみです。
-</p>
 <p style="text-align:center; font-weight:bold; color:#237b65;">
 東北の湘南・植田東田から、未来の笑顔への第一歩！
 </p>
-
 <div class="notice" style="font-size:16px; font-weight:bold;">
 当院（いわき市植田東田）への通院が可能な方を対象とした無料永久歯矯正相談です。
 </div>
 <p>
-歯並びやかみ合わせについて、
-気になることをご相談ください。
+歯並びやかみ合わせについて、気になることをご相談ください。
 歯科医師が選択された歯並びやご相談内容を確認し、
 メールで簡易アドバイスをいたします。
-写真を添付された方には、写真も参考にいたします。
+</p>
+<p style="font-size:14px;">
+※写真の送信は受け付けておりません。
+お写真は、当院へご来院の際に拝見します。
 </p>
 
-<div class="notice">
-ご相談内容や写真は、当院での矯正相談への回答および必要な連絡のために使用します。
-</div>
-
 <label for="name">お名前（必須）</label>
-<input id="name" type="text" required>
+<input id="name" type="text" required autocomplete="name">
 
 <label for="email">メールアドレス（必須）</label>
-<input id="email" type="email" required>
+<input id="email" type="email" required autocomplete="email">
 
 <label for="phone">携帯電話番号（任意）</label>
-<input id="phone" type="tel">
+<input id="phone" type="tel" autocomplete="tel">
+
 <div class="photo">
   <strong>セルフチェックの選択結果</strong>
   <p id="concernDisplay">選択項目なし</p>
 </div>
+
 <label for="message">気になること・ご相談内容（200文字以内）</label>
 <textarea id="message"
 maxlength="200"
 placeholder="歯並びやかみ合わせについてご記入ください。"></textarea>
 
-<h2>写真の添付（希望者のみ）</h2>
-
-<div class="notice" style="font-size:15px;">
-写真を添付しなくても無料相談ができます。<br>
-より具体的なアドバイスをご希望の方は、
-ご自身の写真3枚を添付してください。
-</div>
-<div class="notice">
-  <strong>きれいに撮影するためのポイント</strong>
-  <p>
-  ・明るい場所で撮影してください。<br>
-  ・加工や美肌フィルターは使用しないでください。<br>
-  ・歯並びがはっきり分かるように撮影してください。<br>
-  ・目元より上は写さないでください。
-  </p>
-</div>
-<p>
-スマートフォンで撮影したJPEG写真をそのまま選択できます。
-写真は1枚20MB以内で、自動圧縮して送信します。
-ご自身で容量を小さくする必要はありません。
-</p>
-
-<div class="photo">
-<label for="photo1">① 正面からの笑顔</label>
-<p>目元より上は写さないでください。</p>
-<input id="photo1" type="file"
-accept="image/jpeg,.jpg,.jpeg">
-</div>
-
-<div class="photo">
-<label for="photo2">② 横顔</label>
-<p>目元より上は写さないでください。</p>
-<input id="photo2" type="file"
-accept="image/jpeg,.jpg,.jpeg">
-</div>
-
-<div class="photo">
-<label for="photo3">③ 上下の前歯</label>
-<p>上下の歯のかみ合わせが分かる写真。</p>
-<input id="photo3" type="file"
-accept="image/jpeg,.jpg,.jpeg">
-</div>
-
 <div class="notice">
 <strong>ご相談にあたって</strong>
-
 <p>
 ・無料永久歯矯正相談は簡易アドバイスであり、
 確定診断を行うものではありません。
 </p>
-
 <p>
-・最終的な診断は、歯並び・かみ合わせ・
-顔面とのバランス・顎の骨格などを総合的に考慮し、
+・最終的な診断は、歯並び・かみ合わせ・顔面とのバランス・顎の骨格などを総合的に考慮し、
 必要な検査を行った上で歯科医師が判断します。
 </p>
-
 <p>
-・個人情報および写真は、相談への回答や
-必要な連絡のために使用します。
+・メールでのご回答は、順次お送りします。
+届かない場合は、迷惑メールフォルダもご確認ください。
 </p>
-
 <p>
-・インターネットを利用した情報送信には
-一定のリスクがあります。
+・対象は高校生以上の方です。
+未成年の方は、保護者の方の同意のうえでご利用ください。
 </p>
 </div>
+
+<div class="notice">
+<strong>個人情報の取り扱い</strong>
+<p>
+・取得する情報：お名前、メールアドレス、携帯電話番号（任意）、
+選択された項目とご相談内容。
+</p>
+<p>
+・利用目的：本相談への回答と、必要な連絡のためにのみ使用します。
+</p>
+<p>
+・保管：データベースサービス Supabase（日本・東京のサーバー）に保管し、
+当院の担当者のみが閲覧します。
+受信から約3か月後に自動的に削除します。
+</p>
+<p>
+・外部サービス：送信時のロボット対策に、Cloudflare Turnstile を利用します。
+</p>
+<p>
+・インターネットを利用した情報送信には、一定のリスクがあります。
+</p>
+</div>
+
 <div class="notice">
   <strong>無料永久歯矯正相談のご利用条件（必須）</strong>
   <label>
@@ -251,11 +218,14 @@ accept="image/jpeg,.jpg,.jpeg">
     東北の湘南・植田東田の、いがり歯科・矯正歯科クリニックへの通院が可能です。
   </label>
 </div>
+
 <label>
 <input id="consent" type="checkbox">
 上記の内容を確認し、同意します。
 </label>
+
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGbMZkJGiNubNpHj"></div>
+
 <button id="testButton" type="button" disabled>
 無料矯正相談を送信する
 </button>
@@ -270,15 +240,14 @@ accept="image/jpeg,.jpg,.jpeg">
 いがり歯科・矯正歯科クリニック<br>
 TEL：0246-62-7111
 </footer>
-
 </main>
 
 <script>
-
 const message = document.getElementById("message");
 const testButton = document.getElementById("testButton");
 const resultBox = document.getElementById("result");
 let selectedConcerns = [];
+
 function showResult(text, type) {
   resultBox.textContent = text;
   resultBox.className = type;
@@ -286,295 +255,136 @@ function showResult(text, type) {
 
 try {
   const stored = sessionStorage.getItem("smileWitConcerns");
-
   if (stored !== null) {
     const selected = JSON.parse(stored);
-
-  if (Array.isArray(selected)) {
-  selectedConcerns = selected.filter(item => typeof item === "string");
-}
-
+    if (Array.isArray(selected)) {
+      selectedConcerns = selected.filter(item => typeof item === "string");
+    }
     sessionStorage.removeItem("smileWitConcerns");
   }
 } catch (error) {
-  console.error("選択結果の読み込みエラー", error);
+  console.error("選択結果の読み込みエラー");
 }
+
 document.getElementById("concernDisplay").textContent =
   selectedConcerns.length > 0
     ? selectedConcerns.join("・")
     : "選択項目なし";
+
 testButton.disabled = false;
-async function compressPhoto(file) {
-  if (!file || file.size === 0 || file.size > 20000000) {
-    throw new Error("写真は1枚20MB以内にしてください。");
-  }
 
-  const url = URL.createObjectURL(file);
-
-  try {
-    const img = new Image();
-    img.src = url;
-    await img.decode();
-
-    const scale = Math.min(
-      1, 2000 / Math.max(img.width, img.height)
-    );
-
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(img.width * scale));
-    canvas.height = Math.max(1, Math.round(img.height * scale));
-
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-    for (const quality of [0.92, 0.85, 0.78, 0.70]) {
-      const blob = await new Promise(resolve =>
-        canvas.toBlob(resolve, "image/jpeg", quality)
-      );
-
-      if (blob && blob.size <= 1000000) {
-        return new File([blob], "photo.jpg", {
-          type: "image/jpeg"
-        });
-      }
-    }
-
-    throw new Error("写真を圧縮できませんでした。");
-
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
 let sending = false;
 
 testButton.addEventListener("click", async (event) => {
-
   event.preventDefault();
-
   if (sending) return;
-
   showResult("", "");
 
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const phone = document.getElementById("phone").value.trim();
+  const text = message.value.trim();
 
   if (!name || name.length > 100) {
-  showResult("氏名を正しく入力してください。", "error");
-  return;
-}
-
-if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
-  showResult("メールアドレスを正しく入力してください。", "error");
-  return;
-}
-
-if (phone && !/^[0-9０-９+() -]{10,20}$/.test(phone)) {
-  showResult("電話番号を正しく入力してください。", "error");
-  return;
-}
-if (!document.getElementById("visitPossible").checked) {
-  showResult(
-    "当院への通院が可能であることをご確認ください。",
-    "error"
-  );
-  return;
-}
+    showResult("お名前を正しく入力してください。", "error");
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    showResult("メールアドレスを正しく入力してください。", "error");
+    return;
+  }
+  if (phone && !/^[0-9０-９+() -]{10,20}$/.test(phone)) {
+    showResult("電話番号を正しく入力してください。", "error");
+    return;
+  }
+  if (selectedConcerns.length === 0 && !text) {
+    showResult(
+      "セルフチェックの選択、または相談内容のどちらかを入力してください。",
+      "error"
+    );
+    return;
+  }
+  if (!document.getElementById("visitPossible").checked) {
+    showResult("当院への通院が可能であることをご確認ください。", "error");
+    return;
+  }
   if (!document.getElementById("consent").checked) {
     showResult("同意欄をチェックしてください。", "error");
     return;
   }
-const data = new FormData();
-const token = document.querySelector(
-  '[name="cf-turnstile-response"]'
-)?.value;
 
-if (!token) {
-  showResult("安全確認が完了するまでお待ちください。", "error");
-  return;
-}
-
-data.append("cf-turnstile-response", token);
-  data.append("patient_name", name);
-　data.append("email", email);
-　data.append("phone", phone);
-  data.append("consent", "true");
-  data.append("visit_possible", "true");
-  data.append("message", message.value.trim());
-  data.append("concerns", JSON.stringify(selectedConcerns));
-  const photoCount = [1, 2, 3].filter(i =>
-  document.getElementById("photo" + i).files.length > 0
-).length;
-
-if (photoCount !== 0 && photoCount !== 3) {
-  showResult(
-    "写真を添付する場合は3枚すべてを選択してください。写真なしでも相談できます。",
-    "error"
-  );
-  return;
-}
- for (let i = 1; i <= photoCount; i++) {
-
-    const file = document.getElementById("photo" + i).files[0];
-
-    if (!file) {
-      showResult(
-        "写真" + i + "が選択されていません。",
-        "error"
-      );
-    sending = false;
-testButton.disabled = false;
-return;
-    }
-
-       sending = true;
-    testButton.disabled = true;
-
-    showResult(
-      "写真" + i + "を自動圧縮しています…",
-      "info"
-    );
-
-    try {
-      const compressed = await compressPhoto(file);
-
-      data.append(
-        "photo" + i,
-        compressed,
-        "photo" + i + ".jpg"
-      );
-
-    } catch (error) {
-      showResult(
-        "写真" + i + "を変換できませんでした。JPEG写真を選び直してください。",
-        "error"
-      );
-     sending = false;
-testButton.disabled = false;
-return;
-
-    }
+  const token = document.querySelector('[name="cf-turnstile-response"]')?.value;
+  if (!token) {
+    showResult("安全確認が完了するまでお待ちください。", "error");
+    return;
   }
 
-
+  const data = new FormData();
+  data.append("cf-turnstile-response", token);
+  data.append("patient_name", name);
+  data.append("email", email);
+  data.append("phone", phone);
+  data.append("consent", "true");
+  data.append("visit_possible", "true");
+  data.append("message", text);
+  data.append("concerns", JSON.stringify(selectedConcerns));
 
   sending = true;
   testButton.disabled = true;
   testButton.textContent = "送信中です…";
-
- showResult(
-  "ご相談内容を送信しています。画面を閉じずにお待ちください。",
-  "info"
-);
+  showResult("ご相談内容を送信しています。画面を閉じずにお待ちください。", "info");
 
   const controller = new AbortController();
-
-  const timeout = setTimeout(() => {
-    controller.abort();
-  }, 60000);
+  const timeout = setTimeout(() => controller.abort(), 30000);
 
   try {
-
     const response = await fetch(
       "https://topocdhjumsxaarlfyzd.supabase.co/functions/v1/submit-consultation",
-      {
-    method: "POST",
-　　body: data,
-        signal: controller.signal
-      }
+      { method: "POST", body: data, signal: controller.signal }
     );
-
     const responseText = await response.text();
-
     let result;
-
     try {
       result = JSON.parse(responseText);
     } catch {
-      throw new Error(
-        "サーバーの応答形式が正しくありません。HTTP " +
-        response.status
-      );
+      throw new Error("サーバーの応答形式が正しくありません。HTTP " + response.status);
     }
 
     if (response.ok && result.success) {
-
-    showResult(
-  "ご相談を受け付けました！ありがとうございます。歯科医師が内容を確認し、メールでご回答いたします。未来の笑顔への第一歩です！",
-  "success"
-);
-
-       } else if (response.status === 429) {
-
       showResult(
-        "送信回数の上限に達しました。時間をおいてから再度お試しください。",
-        "error"
+        "ご相談を受け付けました！ありがとうございます。歯科医師が内容を確認し、メールでご回答いたします。未来の笑顔への第一歩です！",
+        "success"
       );
-
+    } else if (response.status === 429) {
+      showResult("送信回数の上限に達しました。時間をおいてから再度お試しください。", "error");
     } else if (response.status === 403) {
-
-      showResult(
-        "安全確認ができませんでした。もう一度ロボット認証を行ってください。",
-        "error"
-      );
-
+      showResult("安全確認ができませんでした。もう一度ロボット認証を行ってください。", "error");
     } else if (response.status === 401) {
-
-      showResult(
-      "送信時に認証エラーが発生しました。時間をおいて再度お試しください。",
-        "error"
-      );
-
-    } else if (response.status === 413) {
-
-      showResult(
-      "写真の送信容量が上限を超えました。容量の小さいJPEG写真を選び直してください。",
-        "error"
-      );
-
+      showResult("送信時に認証エラーが発生しました。時間をおいて再度お試しください。", "error");
+    } else if (response.status === 400) {
+      showResult("入力内容をご確認ください。お名前、メールアドレス、選択項目または相談内容をお願いします。", "error");
     } else {
-
-      showResult(
-      response.status === 400
-  ? "入力内容をご確認ください。歯並びの選択、相談内容の入力、または写真3枚の添付をお願いします。"
-  : "送信できませんでした。HTTP " + response.status,
-        "error"
-      );
-
+      showResult("送信できませんでした。HTTP " + response.status, "error");
     }
-
   } catch (error) {
-
     if (error.name === "AbortError") {
-
       showResult(
-      "送信結果を確認できませんでした。再送信せず、お手数ですが当院（0246-62-7111）へお問い合わせください。",
+        "送信結果を確認できませんでした。再送信せず、お手数ですが当院（0246-62-7111）へお問い合わせください。",
         "error"
       );
-
     } else {
-
-      showResult(
-        "通信エラー：" + error.message,
-        "error"
-      );
+      showResult("通信エラーが発生しました。時間をおいて再度お試しください。", "error");
     }
-
   } finally {
-
     clearTimeout(timeout);
-if (window.turnstile) {
-  window.turnstile.reset();
-}
+    if (window.turnstile) {
+      window.turnstile.reset();
+    }
     sending = false;
     testButton.disabled = false;
-   testButton.textContent = "無料矯正相談を送信する";
+    testButton.textContent = "無料矯正相談を送信する";
   }
-
 });
-
 </script>
 </body>
 </html>
